@@ -1,0 +1,141 @@
+import { motion } from 'framer-motion';
+import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import Card from '../ui/Card';
+import Button from '../ui/Button';
+import { projects } from '../../assets/data/projects';
+import { fadeInUp, staggerContainer } from '../animations/motionVariants';
+import { getPodiumColor } from '../../utils/helpers';
+
+/**
+ * Projects Section - Featured Projects Showcase
+ */
+const Projects = () => {
+  return (
+    <section id="projects" className="py-20 bg-f1-black/50 backdrop-blur-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          variants={staggerContainer}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+        >
+          {/* Section Title */}
+          <motion.h2
+            className="section-title mb-4"
+            variants={fadeInUp}
+          >
+            FEATURED PROJECTS
+          </motion.h2>
+          
+          <motion.p
+            className="text-gray-400 mb-16 max-w-2xl"
+            variants={fadeInUp}
+          >
+            Innovative full-stack applications showcasing modern development practices
+          </motion.p>
+
+          {/* Projects Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                variants={fadeInUp}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="h-full flex flex-col">
+                  {/* Project Status Badge */}
+                  <div className="flex justify-between items-start mb-4">
+                    <div 
+                      className="px-3 py-1 rounded font-bold text-sm"
+                      style={{ 
+                        backgroundColor: getPodiumColor(project.position),
+                        color: '#000'
+                      }}
+                    >
+                      #{project.position}
+                    </div>
+                  </div>
+
+                  {/* Project Image */}
+                  <div className="aspect-video bg-f1-gray rounded mb-4 overflow-hidden">
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Project Info */}
+                  <h3 className="text-2xl font-bold mb-3 text-white">{project.title}</h3>
+                  <p className="text-gray-300 text-base leading-relaxed mb-4 flex-grow">
+                    {project.description}
+                  </p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 bg-f1-gray border border-f1-red/30 rounded text-xs"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Links */}
+                  <div className="flex gap-4">
+                    <Button 
+                      variant="secondary" 
+                      size="sm"
+                      icon={FiGithub}
+                      className="flex-1"
+                      as="a"
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Code
+                    </Button>
+                    <Button 
+                      variant="primary" 
+                      size="sm"
+                      icon={FiExternalLink}
+                      className="flex-1"
+                      as="a"
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* GitHub CTA */}
+          <motion.div
+            className="text-center mt-12"
+            variants={fadeInUp}
+          >
+            <p className="text-gray-400 mb-4">More projects coming soon! Check out my GitHub for smaller experiments and contributions.</p>
+            <Button 
+              variant="secondary" 
+              size="lg"
+              as="a"
+              href="https://github.com/AkanshtTiwary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View GitHub Profile →
+            </Button>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
